@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="mn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTMO Арилжааны Хяналтын Самбар | Улаанбаатар (UTC+8)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for sleek dark look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        /* Subtle glowing effects */
+        .glow-emerald {
+            box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.25);
+        }
+        .glow-amber {
+            box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.25);
+        }
+        .glow-rose {
+            box-shadow: 0 0 25px -5px rgba(244, 63, 94, 0.25);
+        }
+        /* Subtle glassmorphism card hover */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .pattern-svg path, .pattern-svg line, .pattern-svg circle {
+            vector-effect: non-scaling-stroke;
+        }
+        /* Custom Animations for Warning Cards */
+        @keyframes radar-pulse {
+            0% { transform: scale(0.95); opacity: 0.9; }
+            50% { transform: scale(1.12); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 0.9; }
+        }
+        .animate-radar {
+            transform-origin: center;
+            animation: radar-pulse 2s ease-in-out infinite;
+        }
+        @keyframes spread-widen {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(1.65); }
+        }
+        .animate-spread {
+            transform-origin: center;
+            animation: spread-widen 2.4s ease-in-out infinite;
+        }
+        @keyframes float-wave {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-float-wave {
+            animation: float-wave 2.6s ease-in-out infinite;
+        }
+        @keyframes shield-glow {
+            0%, 100% { filter: drop-shadow(0 0 2px rgba(244, 63, 94, 0.5)); }
+            50% { filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.95)); }
+        }
+        .animate-shield-glow {
+            animation: shield-glow 2s ease-in-out infinite;
+        }
+        @keyframes slide-alert {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(3px); }
+        }
+        .animate-slide-alert {
+            animation: slide-alert 1.5s ease-in-out infinite;
+        }
+        /* Take Profit Hit Celebration Animation (GIF-style SVG) */
+        @keyframes tp-draw {
+            0% { stroke-dashoffset: 260; }
+            55% { stroke-dashoffset: 0; }
+            85% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 260; }
+        }
+        .animate-tp-line {
+            stroke-dasharray: 260;
+            stroke-dashoffset: 260;
+            animation: tp-draw 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        @keyframes tp-pop {
+            0%, 45% { transform: scale(0); opacity: 0; }
+            58% { transform: scale(1.25); opacity: 1; }
+            70% { transform: scale(1); opacity: 1; }
+            88% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        .animate-tp-pop {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: tp-pop 3.2s ease-out infinite;
+        }
+        @keyframes confetti-float {
+            0% { transform: translateY(6px) scale(0.8); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10px) scale(1.1); opacity: 0; }
+        }
+        .animate-confetti-1 { animation: confetti-float 2.2s ease-in-out infinite; }
+        .animate-confetti-2 { animation: confetti-float 2.2s ease-in-out 0.4s infinite; }
+        .animate-confetti-3 { animation: confetti-float 2.2s ease-in-out 0.8s infinite; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-emerald-500/30 selection:text-emerald-200 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-2 border-b border-slate-800/80">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                        FTMO Хяналтын Самбар
+                        <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">UTC+8</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-400">Улаанбаатарын цагаар мэдээнээс хол, аюулгүй арилжааны цагийн хуваарь & дүрэм</p>
+                </div>
+            </div>
+
+            <!-- Winter / Summer Toggle -->
+            <div class="flex items-center bg-slate-900/90 p-1.5 rounded-xl border border-slate-800 w-fit">
+                <button id="btn-winter" onclick="setSeason('winter')" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 bg-slate-800 text-white shadow-sm">
+                    <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    Өвлийн цаг (11-3 сар)
+                </button>
+                <button id="btn-summer" onclick="setSeason('summer')" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-400 hover:text-slate-200">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    Зуны цаг (3-11 сар)
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Live Clock & Status Card -->
+        <section id="status-card" class="relative overflow-hidden rounded-2xl bg-slate-900/90 border border-slate-800 p-6 sm:p-8 transition-all duration-500">
+            <!-- Decorative subtle gradient background -->
+            <div id="status-glow-bg" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl opacity-15 bg-slate-500 transition-colors duration-500"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Live Time -->
+                <div class="lg:col-span-5 space-y-2 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-slow"></span>
+                        Улаанбаатарын шууд цаг (UTC+8)
+                    </div>
+                    <div id="live-clock" class="font-mono text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
+                        00:00:00
+                    </div>
+                    <div id="live-date" class="text-sm sm:text-base text-slate-300 font-medium">
+                        Ачаалж байна...
+                    </div>
+                </div>
+
+                <!-- Current Session Status Badge & Desc -->
+                <div class="lg:col-span-4 flex flex-col items-center lg:items-start space-y-3 border-y lg:border-y-0 lg:border-x border-slate-800/80 py-5 lg:py-0 lg:px-8">
+                    <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Одоогийн төлөв</span>
+                    <div id="status-badge" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-sm font-semibold border">
+                        <span id="status-dot" class="w-2.5 h-2.5 rounded-full"></span>
+                        <span id="status-text">Тооцоолж байна...</span>
+                    </div>
+                    <p id="status-desc" class="text-xs sm:text-sm text-slate-400 text-center lg:text-left leading-relaxed">
+                        Зах зээлийн мэдээлэл шалгаж байна.
+                    </p>
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="lg:col-span-3 flex flex-col items-center lg:items-end space-y-1.5">
+                    <span id="countdown-label" class="text-xs font-medium uppercase tracking-wider text-slate-400">Дараагийн цонх хүртэл</span>
+                    <div id="countdown-timer" class="font-mono text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                        --:--:--
+                    </div>
+                    <span id="countdown-sub" class="text-xs text-slate-400 text-center lg:text-right">...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Navigation Tabs (Chart / Хуваарь / Чеклист / Анхааруулга) -->
+        <nav class="sticky top-2 z-30 glass-card border border-slate-800/90 rounded-2xl p-1.5 shadow-xl shadow-slate-950/60 flex items-center gap-1.5 overflow-x-auto">
+            <button id="main-tab-chart" onclick="switchMainTab('chart')" class="flex-1 min-w-[110px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-emerald-500 text-slate-950 shadow-sm whitespace-nowrap">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13h2l2-7 4 14 3-9 2 4h5"></path>
+                </svg>
+                Чарт & Pattern
+            </button>
+            <button id="main-tab-schedule" onclick="switchMainTab('schedule')" class="flex-1 min-w-[110px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800/60 whitespace-nowrap">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                Хуваарь
+            </button>
+            <button id="main-tab-checklist" onclick="switchMainTab('checklist')" class="flex-1 min-w-[110px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800/60 whitespace-nowrap">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                </svg>
+                Check list
+            </button>
+            <button id="main-tab-warnings" onclick="switchMainTab('warnings')" class="flex-1 min-w-[110px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800/60 whitespace-nowrap">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+                Анхааруулга
+            </button>
+            <button id="main-tab-habits" onclick="switchMainTab('habits')" class="flex-1 min-w-[115px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800/60 whitespace-nowrap">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                </svg>
+                $10K Дадал
+            </button>
+        </nav>
+
+        <!-- TAB PANEL: CHART & PATTERNS -->
+        <div id="panel-chart" class="space-y-6">
+        <!-- Live XAU/USD (Gold) TradingView Chart Window -->
+        <section class="glass-card border border-amber-500/30 rounded-2xl overflow-hidden shadow-lg shadow-amber-500/5">
+            <div class="px-5 py-4 sm:px-6 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-3 bg-amber-950/15">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13h2l2-7 4 14 3-9 2 4h5"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                            XAU/USD (Алт) Шууд Чарт
+                            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">LIVE</span>
+                        </h2>
+                        <p class="text-xs text-slate-400">TradingView • OANDA:XAUUSD • Asia/Ulaanbaatar (UTC+8)</p>
+                    </div>
+                </div>
+                <!-- Timeframe Quick Switcher -->
+                <div class="flex items-center bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+                    <button id="tf-15" onclick="changeChartTimeframe('15')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm">15m</button>
+                    <button id="tf-60" onclick="changeChartTimeframe('60')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all text-slate-400 hover:text-white">1H</button>
+                    <button id="tf-240" onclick="changeChartTimeframe('240')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all text-slate-400 hover:text-white">4H</button>
+                </div>
+            </div>
+            <div class="w-full h-[460px] sm:h-[520px] bg-slate-950">
+                <div id="tradingview_xauusd" class="w-full h-full"></div>
+            </div>
+        </section>
+
+        <!-- NEW: Anti-Gambling / Lot Risk Calculator & Chart Patterns Section -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            
+            <!-- Left: Anti-Gambling & Position Size Calculator (5 cols) -->
+            <div class="xl:col-span-5 glass-card border border-rose-500/30 rounded-2xl overflow-hidden flex flex-col shadow-lg shadow-rose-500/5">
+                <div class="px-5 py-4 sm:px-6 border-b border-slate-800/80 flex items-center justify-between gap-2 bg-rose-950/20">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                            <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                            Gambling Trade Хамгаалалт
+                        </h2>
+                        <p class="text-xs text-rose-300/80 mt-0.5">Бага лотоор хэт олон арилжаа нээх & All-in хийхээс сэргийлэх</p>
+                    </div>
+                    <span class="text-[10px] font-mono font-bold px-2 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">STOP GAMBLE</span>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5 flex-1 flex flex-col justify-between">
+                    <!-- Quick Calculator -->
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1.5">Дансны хэмжээ ($)</label>
+                                <input id="calc-balance" type="number" value="10000" min="1000" step="1000" oninput="calculateRisk()"
+                                    class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1.5">Эрсдэл (%)</label>
+                                <select id="calc-risk-pct" onchange="calculateRisk()"
+                                    class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-emerald-500">
+                                    <option value="0.5" selected>0.5% (Аюулгүй)</option>
+                                    <option value="1.0">1.0% (Стандарт)</option>
+                                    <option value="2.0">2.0% (Өндөр)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1.5">SL зай (XAUUSD пип)</label>
+                                <input id="calc-sl" type="number" value="50" min="5" max="500" oninput="calculateRisk()"
+                                    class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1.5">Нээсэн захиалгын тоо</label>
+                                <input id="calc-trades" type="number" value="1" min="1" max="20" oninput="calculateRisk()"
+                                    class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-rose-500">
+                            </div>
+                        </div>
+
+                        <!-- Result Box -->
+                        <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-400">Зөвшөөрөгдөх нийт Lot:</span>
+                                <span id="calc-lot-result" class="font-mono text-base font-bold text-emerald-400">0.10 lot</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-400">Нийт эрсдэл ($):</span>
+                                <span id="calc-risk-usd" class="font-mono font-semibold text-white">$50.00</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-400">Захиалга бүрд ногдох lot:</span>
+                                <span id="calc-per-trade-lot" class="font-mono font-semibold text-sky-300">0.10 lot</span>
+                            </div>
+                        </div>
+
+                        <!-- Warning Banner for Gambling / Overtrading -->
+                        <div id="gamble-warning-box" class="hidden p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs leading-relaxed flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-rose-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span id="gamble-warning-text"></span>
+                        </div>
+                    </div>
+
+                    <!-- Rules against gambling trades -->
+                    <div class="pt-3 border-t border-slate-800/80 space-y-1.5 text-xs text-slate-400">
+                        <div class="flex items-center gap-2 text-rose-300 font-semibold">
+                            <span>•</span> <span>Бага лотоор олон удаа нээх (Layering / Overtrading) хориотой!</span>
+                        </div>
+                        <p class="pl-3.5">Өдөрт дээд тал нь <strong class="text-slate-200">2–3 цэвэрхэн арилжаа</strong> хий. Нэг чиглэлд 0.01–0.05 лотоор 5–10 удаа давхарлаж орох нь FTMO-д <strong class="text-rose-300">Gambling / Grid</strong> гэж тооцогдож болно.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Chart Patterns Window (7 cols) -->
+            <div class="xl:col-span-7 glass-card border border-sky-500/30 rounded-2xl overflow-hidden flex flex-col shadow-lg shadow-sky-500/5">
+                <div class="px-5 py-4 sm:px-6 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 bg-sky-950/20">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
+                            </svg>
+                            Арилжааны Pattern Цонх (XAU/USD)
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Зөвхөн доорх баталгаатай pattern үүссэн үед ороорой</p>
+                    </div>
+                    <span class="text-[11px] font-mono text-sky-300 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/30">Min R:R 1:2</span>
+                </div>
+
+                <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
+                    <!-- Pattern 1: Break & Retest (Bullish) -->
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-emerald-500/40 transition-all group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-emerald-400">1. Break & Retest (Buy)</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Өндөр магадлал</span>
+                        </div>
+                        <svg viewBox="0 0 200 90" class="w-full h-24 mb-2 pattern-svg bg-slate-900/60 rounded-lg p-2">
+                            <!-- Resistance/Support line -->
+                            <line x1="10" y1="45" x2="190" y2="45" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <!-- Price Action -->
+                            <path d="M 15 75 L 45 48 L 65 62 L 95 25 L 120 45 L 155 15 L 180 12" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Entry dot -->
+                            <circle cx="120" cy="45" r="4" fill="#38bdf8"/>
+                            <!-- SL line -->
+                            <line x1="110" y1="58" x2="155" y2="58" stroke="#f43f5e" stroke-width="1.5"/>
+                        </svg>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Эсэргүүцлийг хүчтэй сэтэлсний дараа <strong class="text-slate-200">буцаж шалгахад (Retest)</strong> Buy орно. SL-ээ түвшингийн доор тавина.
+                        </p>
+                    </div>
+
+                    <!-- Pattern 2: Liquidity Sweep (Stop Hunt) -->
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-amber-500/40 transition-all group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-amber-400">2. Liquidity Sweep (SMC)</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Лондон / NY</span>
+                        </div>
+                        <svg viewBox="0 0 200 90" class="w-full h-24 mb-2 pattern-svg bg-slate-900/60 rounded-lg p-2">
+                            <!-- Equal lows line -->
+                            <line x1="15" y1="60" x2="170" y2="60" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <!-- Price sweeping below then shooting up -->
+                            <path d="M 15 35 L 45 60 L 70 40 L 95 60 L 115 78 L 135 52 L 165 20" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="135" cy="52" r="4" fill="#10b981"/>
+                        </svg>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Өмнөх доод цэгийг (Equal Lows) сэтэлж stop loss-уудыг цуглуулсны дараа <strong class="text-slate-200">хурдан буцаж дээш</strong> хаагдахад орно.
+                        </p>
+                    </div>
+
+                    <!-- Pattern 3: Double Top (Sell) -->
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-rose-500/40 transition-all group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-rose-400">3. Double Top (Sell)</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">Эргэлтийн</span>
+                        </div>
+                        <svg viewBox="0 0 200 90" class="w-full h-24 mb-2 pattern-svg bg-slate-900/60 rounded-lg p-2">
+                            <!-- Resistance line -->
+                            <line x1="20" y1="22" x2="165" y2="22" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <!-- Neckline -->
+                            <line x1="20" y1="55" x2="180" y2="55" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3"/>
+                            <path d="M 15 70 L 50 22 L 85 55 L 120 22 L 150 55 L 180 80" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="150" cy="55" r="4" fill="#f59e0b"/>
+                        </svg>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Ижил түвшинд хоёр удаа ойж <strong class="text-slate-200">дэмжих шугам (Neckline)</strong>-ыг доош сэтэлсний дараа Sell орно.
+                        </p>
+                    </div>
+
+                    <!-- Pattern 4: Avoid Chop / Range -->
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-slate-600 transition-all group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-slate-300">4. Зайлсхийх: Чиглэлгүй (Chop)</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">ОРОХГҮЙ!</span>
+                        </div>
+                        <svg viewBox="0 0 200 90" class="w-full h-24 mb-2 pattern-svg bg-slate-900/60 rounded-lg p-2">
+                            <rect x="20" y="25" width="160" height="40" fill="#334155" fill-opacity="0.25" stroke="#475569" stroke-dasharray="3 3"/>
+                            <path d="M 20 45 L 40 30 L 60 60 L 80 35 L 100 58 L 120 28 L 140 62 L 160 32 L 180 50" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Азийн сешн эсвэл мэдээний өмнөх <strong class="text-slate-200">нарийн хайрцагт</strong> арилжих нь олон жижиг SL цохиулж gambling хийхэд хүргэнэ.
+                        </p>
+                    </div>
+
+                    <!-- Pattern 5: Head & Shoulders (Sell) -->
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-purple-500/40 transition-all group md:col-span-2">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-purple-400">5. Head & Shoulders (Толгой ба Мөр - Sell)</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-300">Хүчтэй эргэлт</span>
+                        </div>
+                        <svg viewBox="0 0 260 90" class="w-full h-24 mb-2 pattern-svg bg-slate-900/60 rounded-lg p-2">
+                            <!-- Neckline -->
+                            <line x1="20" y1="58" x2="240" y2="58" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <!-- Price Action: Left Shoulder, Head, Right Shoulder, Break & Retest -->
+                            <path d="M 15 78 L 45 38 L 70 58 L 105 15 L 138 58 L 168 38 L 195 58 L 215 72 L 245 84" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Labels -->
+                            <text x="38" y="31" fill="#94a3b8" font-size="8" font-family="monospace">LS</text>
+                            <text x="98" y="10" fill="#e2e8f0" font-size="8" font-weight="bold" font-family="monospace">HEAD</text>
+                            <text x="162" y="31" fill="#94a3b8" font-size="8" font-family="monospace">RS</text>
+                            <!-- Entry dot on neckline break -->
+                            <circle cx="195" cy="58" r="4" fill="#f43f5e"/>
+                        </svg>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Зүүн мөр (LS), хамгийн өндөр толгой (HEAD), баруун мөр (RS) үүссэний дараа <strong class="text-slate-200">хүзүүний шугам (Neckline)</strong>-ыг доош хүчтэй сэтлэх үед (эсвэл retest хийхэд) <strong class="text-rose-300">Sell</strong> орно. SL-ээ баруун мөрний (RS) дээр тавина.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div>
+
+        <!-- TAB PANEL: SCHEDULE -->
+        <div id="panel-schedule" class="hidden space-y-6">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+                <div class="px-5 py-4 sm:px-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            Долоо хоногийн арилжааны хуваарь
+                        </h2>
+                        <p id="schedule-subtitle" class="text-xs text-slate-400 mt-0.5">Өвлийн цагаар (UTC+8) тооцоолсон аюулгүй цонхнууд</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="flex items-center gap-1.5 text-emerald-400"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Арилжих</span>
+                        <span class="flex items-center gap-1.5 text-amber-400"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Мэдээний эрсдэл</span>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto flex-1">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950/60 text-xs font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                                <th class="px-5 py-3.5">Өдөр</th>
+                                <th class="px-5 py-3.5">Арилжих цаг (УБ)</th>
+                                <th class="px-5 py-3.5">Мэдээний эрсдэлтэй үе / Зөвлөмж</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedule-tbody" class="divide-y divide-slate-800/70 text-sm">
+                            <!-- Dynamically populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- FTMO Server Reset Note -->
+                <div class="px-5 py-3.5 bg-slate-950/50 border-t border-slate-800/80 flex items-center gap-3 text-xs text-slate-400">
+                    <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>FTMO-ийн өдрийн алдагдлын (Daily Loss) лимит Прагийн цагаар <strong>00:00 CE(S)T</strong> буюу Улаанбаатарын цагаар өвөл <strong>07:00</strong>, зун <strong>06:00</strong> цагт шинэчлэгддэг.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB PANEL: CHECKLIST -->
+        <div id="panel-checklist" class="hidden space-y-6">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden flex flex-col max-w-3xl mx-auto">
+                <div class="px-5 py-4 sm:px-6 border-b border-slate-800 flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                            </svg>
+                            Арилжааны өмнөх чеклист
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Захиалга нээхээс өмнө бүгдийг шалгаарай</p>
+                    </div>
+                    <button onclick="resetChecklist()" class="text-xs font-medium text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors">
+                        Цэвэрлэх
+                    </button>
+                </div>
+
+                <!-- Progress bar -->
+                <div class="px-5 pt-4">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span class="text-slate-400">Бэлэн байдал</span>
+                        <span id="checklist-progress-text" class="font-mono font-semibold text-emerald-400">0 / 7</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300 w-0"></div>
+                    </div>
+                </div>
+
+                <!-- Checklist items -->
+                <div id="checklist-container" class="p-5 space-y-2.5 flex-1">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Ready Alert Banner (Take Profit Celebration Animation) -->
+                <div id="checklist-ready-banner" class="hidden mx-5 mb-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-emerald-950/90 via-slate-900/95 to-teal-950/90 border border-emerald-400/50 shadow-xl shadow-emerald-500/20 flex flex-col items-center text-center gap-3 relative overflow-hidden">
+                    <div class="pointer-events-none absolute -top-10 -left-10 w-32 h-32 bg-emerald-500/20 rounded-full blur-2xl"></div>
+                    <div class="pointer-events-none absolute -bottom-10 -right-10 w-32 h-32 bg-teal-400/20 rounded-full blur-2xl"></div>
+
+                    <!-- Animated Take Profit Chart Graphic (GIF-like Loop) -->
+                    <div class="w-full max-w-[300px] bg-slate-950/80 border border-emerald-500/30 rounded-xl p-2.5 relative z-10">
+                        <svg viewBox="0 0 240 90" class="w-full h-24 overflow-visible">
+                            <!-- Grid lines -->
+                            <line x1="10" y1="70" x2="230" y2="70" stroke="#1e293b" stroke-width="1"/>
+                            <line x1="10" y1="45" x2="230" y2="45" stroke="#1e293b" stroke-width="1"/>
+                            <!-- Take Profit Target Line -->
+                            <line x1="10" y1="22" x2="230" y2="22" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <text x="14" y="16" fill="#34d399" font-size="9" font-family="monospace" font-weight="bold">TP TARGET HIT +2R</text>
+                            <!-- Entry Line -->
+                            <line x1="10" y1="62" x2="230" y2="62" stroke="#64748b" stroke-width="1" stroke-dasharray="2 3"/>
+                            <!-- Price Action Rising Line -->
+                            <path d="M 18 76 L 52 62 L 78 68 L 116 42 L 145 50 L 185 22 L 218 14"
+                                  fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                                  class="animate-tp-line"/>
+                            <!-- TP Hit Badge & Glow -->
+                            <g class="animate-tp-pop">
+                                <circle cx="185" cy="22" r="7" fill="#10b981" fill-opacity="0.35"/>
+                                <circle cx="185" cy="22" r="4" fill="#34d399"/>
+                                <rect x="150" y="2" width="70" height="15" rx="7.5" fill="#10b981"/>
+                                <text x="185" y="12.5" text-anchor="middle" fill="#022c22" font-size="8" font-family="monospace" font-weight="bold">TAKE PROFIT!</text>
+                            </g>
+                            <!-- Floating Confetti Sparks -->
+                            <circle cx="162" cy="18" r="2.2" fill="#fbbf24" class="animate-confetti-1"/>
+                            <circle cx="208" cy="18" r="2" fill="#34d399" class="animate-confetti-2"/>
+                            <circle cx="195" cy="8" r="1.8" fill="#38bdf8" class="animate-confetti-3"/>
+                        </svg>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div class="relative z-10 space-y-1">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold tracking-wide">
+                            <span>ТӨГС БЭЛТГЭЛ • 7/7 ХАНГАГДЛАА</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white tracking-tight">
+                            Take Profit цохих цаг ирлээ!
+                        </h3>
+                        <p class="text-xs text-emerald-200/90 leading-relaxed max-w-md">
+                            Сэтгэл санаа тайван, дүрмээ ягштал бариад ороорой. Энэ удаагийн арилжаанд чинь <strong class="text-amber-300">амжилт, өндөр ашиг</strong> хүсье!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB PANEL: WARNINGS -->
+        <div id="panel-warnings" class="hidden space-y-6">
+        <!-- FTMO Explicit & Hidden Rules Section -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="px-5 py-4 sm:px-6 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        FTMO Ил ба Далд Дүрэм / Анхааруулга
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Дансаа алдахгүй байхын тулд заавал мэдэх ёстой үндсэн болон далд эрсдэлүүд</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex bg-slate-950/70 p-1 rounded-xl border border-slate-800 w-fit">
+                    <button id="tab-explicit" onclick="switchRuleTab('explicit')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-slate-800 text-white shadow-sm">
+                        Ил дүрмүүд (Албан ёсны)
+                    </button>
+                    <button id="tab-hidden" onclick="switchRuleTab('hidden')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-slate-200">
+                        Далд анхааруулга & Урхи
+                    </button>
+                </div>
+            </div>
+
+            <!-- Explicit Rules Content -->
+            <div id="content-explicit" class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Rule 1: Animated Radar -->
+                <div class="glass-card p-5 rounded-2xl border border-rose-500/35 bg-rose-950/15 hover:border-rose-400/60 transition-all shadow-lg shadow-rose-500/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center animate-shield-glow">
+                                <svg class="w-5 h-5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle class="animate-radar" cx="12" cy="12" r="9" stroke-opacity="0.5"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01"/>
+                                </svg>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">STOP LOSS 5%</span>
+                        </div>
+                        <span class="font-mono text-base font-bold text-rose-400">5%</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base mb-1">Өдрийн дээд алдагдал (Max Daily Loss)</h3>
+                        <p class="text-xs text-slate-300/90 leading-relaxed">
+                            Өдрийн дотор эхний балансаас 5%-аас илүү алдагдал хүлээж болохгүй ($10k дансанд $500). Үүнд <strong class="text-rose-300">комисс, swap болон floating алдагдал</strong> бүгд орно.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rule 2: Max Loss -->
+                <div class="glass-card p-5 rounded-2xl border border-rose-500/30 bg-rose-950/10 hover:border-rose-400/50 transition-all shadow-lg shadow-rose-500/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-rose-400 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                </svg>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">ДАНС ХААГДАХ</span>
+                        </div>
+                        <span class="font-mono text-base font-bold text-rose-400">10%</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base mb-1">Нийт дээд алдагдал (Max Loss)</h3>
+                        <p class="text-xs text-slate-300/90 leading-relaxed">
+                            Дансны нийт үлдэгдэл (equity) анхны балансаас 10%-аар ($10k дансанд $9,000-аас) доош орж болохгүй.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rule 3: Profit Target -->
+                <div class="glass-card p-5 rounded-2xl border border-emerald-500/30 bg-emerald-950/10 hover:border-emerald-400/50 transition-all shadow-lg shadow-emerald-500/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center animate-float-wave">
+                                <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                </svg>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ЗОРИЛГО</span>
+                        </div>
+                        <span class="font-mono text-base font-bold text-emerald-400">10% / 5%</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base mb-1">Ашгийн зорилт (Profit Target)</h3>
+                        <p class="text-xs text-slate-300/90 leading-relaxed">
+                            1-р үе шатанд (Challenge) <strong class="text-emerald-300">10%</strong>, 2-р үе шатанд (Verification) <strong class="text-emerald-300">5%</strong> ашиг хийх шаардлагатай. Хугацааны хязгаар байхгүй.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rule 4: Min Trading Days -->
+                <div class="glass-card p-5 rounded-2xl border border-sky-500/30 bg-sky-950/10 hover:border-sky-400/50 transition-all shadow-lg shadow-sky-500/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">ШАЛГУУР</span>
+                        </div>
+                        <span class="font-mono text-base font-bold text-sky-400">4 өдөр</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base mb-1">Арилжааны доод өдөр</h3>
+                        <p class="text-xs text-slate-300/90 leading-relaxed">
+                            Үе шат бүрийг давахын тулд дор хаяж 4 өөр өдөр арилжаа нээсэн байх ёстой. (Нэг өдөр ашигтаа хүрсэн ч 4 өдөр жижиг лоттой орж болно.)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rule 5: News Rule Animated -->
+                <div class="glass-card p-5 rounded-2xl border border-amber-500/35 bg-amber-950/15 hover:border-amber-400/60 transition-all shadow-lg shadow-amber-500/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-amber-400 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">STOP NEWS</span>
+                        </div>
+                        <span class="font-mono text-base font-bold text-amber-400">±2 мин</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base mb-1">Мэдээний арилжааны дүрэм</h3>
+                        <p class="text-xs text-slate-300/90 leading-relaxed">
+                            Funded дансанд улаан (High Impact) мэдээ гарахаас <strong class="text-amber-300">2 минутын өмнө болон 2 минутын дараа</strong> захиалга нээх/хаах хориотой.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rule 6: Weekend Hold -->
+                <div class="glass-card p-5 rounded-2xl border border-purple-500/30 bg-purple-950/10 hover:border-purple-400/50 transition-all shadow-lg shadow-purple-500/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                                </svg>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">WEEKEND</span>
+                        </div>
+                        <span class="font-mono text-sm font-bold text-purple-400">Friday Close</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base mb-1">Амралтын өдөр арилжаа үлдээх</h3>
+                        <p class="text-xs text-slate-300/90 leading-relaxed">
+                            Энгийн funded дансанд Баасан гарагт зах зээл хаагдахаас өмнө бүх арилжааг хаана. Харин <strong class="text-purple-300">Swing</strong> дансанд зөвшөөрөгддөг.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hidden Pitfalls Content (Hidden by default) -->
+            <div id="content-hidden" class="hidden p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Pitfall 1: Animated Floating Wave -->
+                <div class="glass-card p-5 rounded-2xl border border-rose-500/35 bg-rose-950/20 hover:border-rose-400/60 transition-all shadow-lg shadow-rose-500/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-rose-300 text-xs font-bold">
+                            <div class="w-8 h-8 rounded-lg bg-rose-500/20 border border-rose-500/30 flex items-center justify-center animate-float-wave">
+                                <svg class="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-7 4 14 3-7h4"/>
+                                </svg>
+                            </div>
+                            <span>ДАЛД УРХИ #1</span>
+                        </div>
+                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">FLOATING</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base mb-1">Floating PnL (Хаагдаагүй ашиг/алдагдал)</h3>
+                        <p class="text-xs text-slate-300/90 leading-relaxed">
+                            Шөнө дундын reset (УБ-аар өвөл 07:00) цагт +$3,000 ашигтай явж байвал, шинэ өдрийн 5% алдагдлын хязгаар тэр өсгөсөн Equity-ээс доош буухыг тооцож алдагдалд оруулж болно!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pitfall 2: Animated Spread Widening -->
+                <div class="glass-card p-5 rounded-2xl border border-amber-500/35 bg-amber-950/20 hover:border-amber-400/60 transition-all shadow-lg shadow-amber-500/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-amber-300 text-xs font-bold">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/30 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-amber-400 animate-spread" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+                                </svg>
+                            </div>
+                            <span>ДАЛД УРХИ #2</span>
+                        </div>
+                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">SPREAD</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base mb-1">Rollover Spread тэлэх үзэгдэл</h3>
+                        <p class="text-xs text-slate-300/90 leading-relaxed">
+                            Өдөр солигдох үед (УБ-аар өглөө 05:00–07:00) хөрвөх чадвар унаж <strong class="text-amber-300">spread огцом тэлдэг</strong> тул SL цохигдож Daily Loss зөрчигдөх өндөр эрсдэлтэй.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pitfall 3: Gambling Shield -->
+                <div class="glass-card p-5 rounded-2xl border border-rose-500/40 bg-rose-950/25 hover:border-rose-400/70 transition-all shadow-lg shadow-rose-500/10 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-rose-300 text-xs font-bold">
+                            <div class="w-8 h-8 rounded-lg bg-rose-500/20 border border-rose-500/40 flex items-center justify-center animate-shield-glow">
+                                <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                                </svg>
+                            </div>
+                            <span>ДАЛД УРХИ #3</span>
+                        </div>
+                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/25 text-rose-200 border border-rose-500/40">STOP GAMBLE</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base mb-1">Мөрийтэй тоглоом шиг арилжих</h3>
+                        <p class="text-xs text-slate-300/90 leading-relaxed">
+                            Бүх маржинаа тулгаж (All-in) эсвэл хэт олон жижиг лот давхарлаж орохыг "Forbidden Trading Practice" гэж үзэн <strong class="text-rose-300">төлбөр олгохоос татгалздаг</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pitfall 4: Animated Slippage -->
+                <div class="glass-card p-5 rounded-2xl border border-amber-500/35 bg-amber-950/20 hover:border-amber-400/60 transition-all shadow-lg shadow-amber-500/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-amber-300 text-xs font-bold">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/30 flex items-center justify-center animate-slide-alert">
+                                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                            <span>ДАЛД УРХИ #4</span>
+                        </div>
+                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">SLIPPAGE</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base mb-1">Slippage & Мэдээний хурд</h3>
+                        <p class="text-xs text-slate-300/90 leading-relaxed">
+                            Мэдээний хурдтай үед SL чинь яг 2 минутын цонх дотор гулсаж цохигдож болзошгүй. Тиймээс <strong class="text-amber-300">15–30 минутын зай</strong> хамгийн найдвартай.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pitfall 5: Copy Trading -->
+                <div class="glass-card p-5 rounded-2xl border border-sky-500/30 bg-sky-950/15 hover:border-sky-400/50 transition-all shadow-lg shadow-sky-500/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-sky-300 text-xs font-bold">
+                            <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-500/30 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span>ДАЛД УРХИ #5</span>
+                        </div>
+                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">EA / COPY</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base mb-1">Copy Trading & EA хязгаарлалт</h3>
+                        <p class="text-xs text-slate-300/90 leading-relaxed">
+                            Бусдын арилжааг хуулбарлах, олон хүнд зарагдсан EA/бот ашиглавал дансны нийт хэмжээ $400k лимитээс хэтэрч <strong class="text-sky-300">бүх данс хаагдах</strong> эрсдэлтэй.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pitfall 6: Consistency -->
+                <div class="glass-card p-5 rounded-2xl border border-emerald-500/30 bg-emerald-950/15 hover:border-emerald-400/50 transition-all shadow-lg shadow-emerald-500/5 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-emerald-300 text-xs font-bold">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                </svg>
+                            </div>
+                            <span>ДАЛД УРХИ #6</span>
+                        </div>
+                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">LOT</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base mb-1">Тогтвортой лот & Эрсдэл (Consistency)</h3>
+                        <p class="text-xs text-slate-300/90 leading-relaxed">
+                            Нэг өдөр 0.5 лоттой, нөгөө өдөр 15 лоттой арилжих нь эрсдэлийн удирдлагагүй гэж үнэлэгдэнэ. Тогтмол <strong class="text-emerald-300">0.5% – 1%</strong> эрсдэл барих нь шилдэг арга.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div>
+
+        <!-- TAB PANEL: HABITS ($10K) -->
+        <div id="panel-habits" class="hidden space-y-6">
+            <section class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden">
+                <div class="px-5 py-4 sm:px-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                            <span>🎮</span> $10,000 Дансны Зөв Арилжааны Дадал
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Өдөр тутмын жижиг даалгавраа биелүүлж XP цуглуулан сахилга баттай трейдер болоорой</p>
+                    </div>
+                    <div class="flex items-center gap-2.5 bg-slate-950/80 px-3.5 py-2 rounded-xl border border-slate-800">
+                        <span id="habit-rank-badge" class="text-xs font-bold text-amber-300">Түвшин 1 • Rookie</span>
+                        <span class="text-slate-600">|</span>
+                        <span id="habit-xp-text" class="font-mono text-xs font-bold text-emerald-400">0 XP</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Chart Execution Simulator (Practice Arena - MT5 Style) -->
+                <div class="p-5 sm:p-6 border-b border-slate-800/80 bg-slate-900/50 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                                <span>🖥️</span> MetaTrader 5 Дадлага: XAU/USD (Бодит Хөдөлгөөнт Лаа)
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-0.5">BUY эсвэл SELL сонгоод Lot, SL, TP-ээ тохируулж <strong class="text-emerald-300">«Захиалга Шалгах»</strong> дар — алдаа гарвал яг зааж өгнө!</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="mt5-tick-badge" class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">LIVE TICK</span>
+                            <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">MT5 • $10,000</span>
+                        </div>
+                    </div>
+
+                    <!-- MT5 Top Toolbar -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono text-xs font-bold text-amber-300 px-2 py-1 rounded bg-amber-500/10 border border-amber-500/20">XAUUSD, M15</span>
+                            <button type="button" id="btn-side-buy" onclick="setSimSide('BUY')" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-sky-500 text-slate-950 shadow-sm transition-all">
+                                BUY <span id="mt5-ask-price">2650.20</span>
+                            </button>
+                            <button type="button" id="btn-side-sell" onclick="setSimSide('SELL')" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 text-rose-300 border border-rose-500/30 hover:bg-rose-500/20 transition-all">
+                                SELL <span id="mt5-bid-price">2650.00</span>
+                            </button>
+                            <button type="button" onclick="openSimPosition('BUY')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all">
+                                + BUY Орох
+                            </button>
+                            <button type="button" onclick="openSimPosition('SELL')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white transition-all">
+                                + SELL Орох
+                            </button>
+                            <button type="button" onclick="resetSimPractice()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition-all">
+                                🧹 Тэст арилжаагаа цэвэрлэх
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] font-mono text-slate-400">
+                            <span id="mt5-feed-source" class="text-emerald-400">Feed: Connecting...</span>
+                            <span>Spread: <strong id="mt5-spread" class="text-amber-300">20</strong></span>
+                            <span>Equity: <strong id="mt5-equity" class="text-emerald-400">$10,000.00</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                        <!-- MT5 Live Candlestick Chart -->
+                        <div class="lg:col-span-8 bg-[#0b1120] border border-slate-800 rounded-2xl p-3 flex flex-col justify-between">
+                            <svg id="sim-chart-svg" viewBox="0 0 460 235" class="w-full h-auto select-none">
+                                <!-- MT5 Grid Lines -->
+                                <line x1="0" y1="35" x2="395" y2="35" stroke="#162032" stroke-width="1"/>
+                                <line x1="0" y1="75" x2="395" y2="75" stroke="#162032" stroke-width="1"/>
+                                <line x1="0" y1="115" x2="395" y2="115" stroke="#162032" stroke-width="1"/>
+                                <line x1="0" y1="155" x2="395" y2="155" stroke="#162032" stroke-width="1"/>
+                                <line x1="0" y1="195" x2="395" y2="195" stroke="#162032" stroke-width="1"/>
+
+                                <!-- Price Axis Labels (MT5 Right Rail) -->
+                                <text x="402" y="39" fill="#64748b" font-size="10" font-family="monospace">2660.0</text>
+                                <text x="402" y="79" fill="#64748b" font-size="10" font-family="monospace">2655.0</text>
+                                <text x="402" y="119" fill="#94a3b8" font-size="10" font-family="monospace">2650.0</text>
+                                <text x="402" y="159" fill="#64748b" font-size="10" font-family="monospace">2645.0</text>
+                                <text x="402" y="199" fill="#64748b" font-size="10" font-family="monospace">2640.0</text>
+
+                                <!-- Shaded Risk/Reward Zones -->
+                                <rect id="sim-tp-zone" x="0" y="35" width="395" height="0" fill="#10b981" fill-opacity="0.10"/>
+                                <rect id="sim-sl-zone" x="0" y="115" width="395" height="0" fill="#f43f5e" fill-opacity="0.12"/>
+
+                                <!-- Candlesticks Group (Populated dynamically) -->
+                                <g id="mt5-candles-group"></g>
+
+                                <!-- Dynamic TP Line -->
+                                <line id="sim-tp-line" x1="0" y1="45" x2="395" y2="45" stroke="#10b981" stroke-width="1.6" stroke-dasharray="5 3"/>
+                                <rect id="sim-tp-tag" x="398" y="37" width="58" height="15" rx="3" fill="#10b981"/>
+                                <text id="sim-tp-label" x="427" y="47.5" text-anchor="middle" fill="#022c22" font-size="8.5" font-family="monospace" font-weight="bold">TP 2660</text>
+
+                                <!-- Dynamic SL Line -->
+                                <line id="sim-sl-line" x1="0" y1="155" x2="395" y2="155" stroke="#f43f5e" stroke-width="1.6" stroke-dasharray="5 3"/>
+                                <rect id="sim-sl-tag" x="398" y="147" width="58" height="15" rx="3" fill="#f43f5e"/>
+                                <text id="sim-sl-label" x="427" y="157.5" text-anchor="middle" fill="#ffffff" font-size="8.5" font-family="monospace" font-weight="bold">SL OFF</text>
+
+                                <!-- Live Bid Price Line -->
+                                <line id="mt5-bid-line" x1="0" y1="115" x2="395" y2="115" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="2 2"/>
+                                <rect id="mt5-bid-tag" x="398" y="107" width="58" height="16" rx="3" fill="#38bdf8"/>
+                                <text id="mt5-bid-label" x="427" y="118" text-anchor="middle" fill="#020617" font-size="9" font-family="monospace" font-weight="bold">2650.0</text>
+                            </svg>
+                            <div class="flex items-center justify-between text-[10px] font-mono text-slate-500 px-1 pt-1">
+                                <span>Entry Reference: <strong id="mt5-entry-ref" class="text-sky-400">2650.00</strong></span>
+                                <button type="button" onclick="applySmartPreset()" class="text-emerald-400 hover:text-emerald-300 underline">
+                                    Зөв SL/TP жишээ тавих
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- MT5 Order Panel & Coach Feedback -->
+                        <div class="lg:col-span-4 space-y-3 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block text-[11px] font-medium text-slate-400 mb-1">Volume (Lot)</label>
+                                        <input id="sim-lot" type="number" step="0.01" min="0.01" max="5" value="0.50" oninput="updateSimChart()"
+                                            class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-amber-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-medium text-slate-400 mb-1">Stop Loss (0 = үгүй)</label>
+                                        <input id="sim-sl" type="number" step="0.5" value="0" oninput="updateSimChart()"
+                                            class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-rose-500">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5 items-end">
+                                    <div>
+                                        <label class="block text-[11px] font-medium text-slate-400 mb-1">Take Profit (TP)</label>
+                                        <input id="sim-tp" type="number" step="0.5" value="2660" oninput="updateSimChart()"
+                                            class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-emerald-500">
+                                    </div>
+                                    <button type="button" onclick="checkSimTrade()" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition-all active:scale-95">
+                                        Захиалга Шалгах 🚀
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Live Coach Feedback Box -->
+                            <div id="sim-feedback-box" class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-slate-300 leading-relaxed min-h-[112px] flex flex-col justify-center">
+                                <span class="text-amber-300 font-semibold mb-0.5">💡 MT5 Коучийн зөвлөгөө:</span>
+                                <span>Бодит ханшийн хөдөлгөөнд холбогдож байна. <strong>BUY</strong> эсвэл <strong>SELL</strong> сонгоод Lot, SL, TP-ээ шалгаарай!</span>
+                            </div>
+
+                            <!-- Open Positions & Quick Close -->
+                            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+                                <div class="flex items-center justify-between text-[11px] font-semibold text-slate-300">
+                                    <span>Нээлттэй захиалга (<span id="mt5-pos-count">0</span>)</span>
+                                    <span id="mt5-floating-pnl" class="font-mono text-slate-400">$0.00</span>
+                                </div>
+                                <div id="mt5-positions-list" class="space-y-1.5 max-h-32 overflow-y-auto text-[11px] font-mono text-slate-400">
+                                    <div class="text-slate-500">Одоогоор нээлттэй захиалга алга.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Habit Quests Grid -->
+                    <div class="pt-2">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Өдөр тутмын дадал даалгавар</h4>
+                            <span class="text-[11px] text-slate-500">Дараад XP цуглуулаарай</span>
+                        </div>
+                        <div id="habit-quests-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                    </div>
+
+                    <!-- Live TradingView Reference Chart -->
+                    <div class="pt-2 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Бодит цагийн TradingView лавлах чарт (XAU/USD)</h4>
+                            <span class="text-[10px] font-mono text-amber-400">OANDA:XAUUSD</span>
+                        </div>
+                        <div class="w-full h-[320px] rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+                            <div id="tradingview_mt5_habits" class="w-full h-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- TradingView Widget Script -->
+    <script src="https://s3.tradingview.com/tv.js"></script>
+    <script>
+        // Current chart timeframe state
+        let currentTimeframe = '15';
+
+        // Load main TradingView chart safely
+        function loadTradingViewChart(interval) {
+            const container = document.getElementById('tradingview_xauusd');
+            if (!container || typeof TradingView === 'undefined') return;
+            container.innerHTML = '';
+
+            try {
+                new TradingView.widget({
+                    autosize: true,
+                    symbol: 'OANDA:XAUUSD',
+                    interval: interval || '15',
+                    timezone: 'Asia/Ulaanbaatar',
+                    theme: 'dark',
+                    style: '1',
+                    locale: 'en',
+                    toolbar_bg: '#0f172a',
+                    enable_publishing: false,
+                    allow_symbol_change: false,
+                    hide_side_toolbar: false,
+                    container_id: 'tradingview_xauusd',
+                    backgroundColor: '#020617',
+                    gridColor: '#1e293b',
+                    save_image: false
+                });
+            } catch (e) {
+                // ignore widget init errors
+            }
+        }
+
+        // MT5 Live Candlestick Simulator State (Bound to real XAU/USD-proxy feed)
+        let simSide = 'BUY';
+        let mt5BidPrice = 2650.00;
+        let mt5Balance = 10000.00;
+        let mt5FeedLabel = 'Simulated';
+        let mt5OpenPositions = [];
+        let mt5BonusXp = 0;
+        let mt5Candles = [
+            { o: 2646.5, h: 2648.2, l: 2645.8, c: 2647.9 },
+            { o: 2647.9, h: 2649.5, l: 2647.2, c: 2648.8 },
+            { o: 2648.8, h: 2650.1, l: 2647.6, c: 2648.1 },
+            { o: 2648.1, h: 2649.4, l: 2646.9, c: 2649.2 },
+            { o: 2649.2, h: 2651.4, l: 2648.9, c: 2650.8 },
+            { o: 2650.8, h: 2651.9, l: 2649.2, c: 2649.7 },
+            { o: 2649.7, h: 2650.9, l: 2648.6, c: 2650.4 },
+            { o: 2650.4, h: 2651.2, l: 2649.5, c: 2650.0 }
+        ];
+
+        function priceToY(price) {
+            // Dynamically center chart scale around current price so real gold prices always fit cleanly
+            const center = mt5BidPrice || 2650;
+            const span = 12; // +/- $12 visible range
+            const ratio = (price - (center - span)) / (span * 2);
+            const clamped = Math.max(0, Math.min(1, ratio));
+            return 205 - clamped * 175;
+        }
+
+        function updatePriceAxisLabels() {
+            const svg = document.getElementById('sim-chart-svg');
+            if (!svg) return;
+            const texts = svg.querySelectorAll('text[x="402"]');
+            const center = mt5BidPrice || 2650;
+            const offsets = [10, 5, 0, -5, -10];
+            texts.forEach((t, i) => {
+                if (offsets[i] !== undefined) {
+                    t.textContent = (center + offsets[i]).toFixed(1);
+                }
+            });
+        }
+
+        async function fetchRealGoldPrice() {
+            try {
+                // Public Binance PAXG/USDT spot price (tokenized gold tracking XAU/USD)
+                const res = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT', { cache: 'no-store' });
+                if (!res.ok) throw new Error('Feed error');
+                const data = await res.json();
+                const livePrice = parseFloat(data.price);
+                if (!isNaN(livePrice) && livePrice > 1000) {
+                    const prev = mt5BidPrice;
+                    mt5BidPrice = +livePrice.toFixed(2);
+                    mt5FeedLabel = 'PAXG/USD LIVE';
+
+                    // Sync initial candles around real market price on first fetch
+                    if (Math.abs(prev - 2650.0) < 0.01 || Math.abs(mt5Candles[0].c - prev) > 200) {
+                        mt5Candles = Array.from({ length: 8 }, (_, idx) => {
+                            const base = livePrice - (7 - idx) * 0.8;
+                            const drift = (Math.random() - 0.5) * 1.4;
+                            const open = +(base).toFixed(2);
+                            const close = +(base + drift).toFixed(2);
+                            const high = +(Math.max(open, close) + Math.random() * 0.9).toFixed(2);
+                            const low = +(Math.min(open, close) - Math.random() * 0.9).toFixed(2);
+                            return { o: open, h: high, l: low, c: close };
+                        });
+                        mt5Candles[mt5Candles.length - 1].c = mt5BidPrice;
+
+                        const slInput = document.getElementById('sim-sl');
+                        const tpInput = document.getElementById('sim-tp');
+                        if (slInput && parseFloat(slInput.value) === 0) slInput.value = '0';
+                        if (tpInput) tpInput.value = (mt5BidPrice + 10).toFixed(1);
+                    } else {
+                        const last = mt5Candles[mt5Candles.length - 1];
+                        last.c = mt5BidPrice;
+                        last.h = Math.max(last.h, mt5BidPrice);
+                        last.l = Math.min(last.l, mt5BidPrice);
+                    }
+
+                    const feedEl = document.getElementById('mt5-feed-source');
+                    if (feedEl) {
+                        feedEl.textContent = `Feed: ${mt5FeedLabel}`;
+                        feedEl.className = 'text-emerald-400';
+                    }
+                    syncMt5Ui();
+                }
+            } catch (e) {
+                mt5FeedLabel = 'Fallback Tick';
+                const feedEl = document.getElementById('mt5-feed-source');
+                if (feedEl) {
+                    feedEl.textContent = `Feed: ${mt5FeedLabel}`;
+                    feedEl.className = 'text-amber-400';
+                }
+            }
+        }
+
+        function calcPositionPnl(pos) {
+            const diff = pos.side === 'BUY' ? (mt5BidPrice - pos.entry) : (pos.entry - mt5BidPrice);
+            return +(diff * 100 * pos.lot).toFixed(2);
+        }
+
+        function openSimPosition(side) {
+            setSimSide(side);
+            const lot = parseFloat(document.getElementById('sim-lot')?.value) || 0.01;
+            const sl = parseFloat(document.getElementById('sim-sl')?.value) || 0;
+            const tp = parseFloat(document.getElementById('sim-tp')?.value) || 0;
+            const entry = side === 'BUY' ? +(mt5BidPrice + 0.20).toFixed(2) : mt5BidPrice;
+
+            const pos = {
+                id: Date.now(),
+                side,
+                lot: Math.max(0.01, Math.min(5, lot)),
+                entry,
+                sl,
+                tp,
+                openedAt: new Date().toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+            };
+            mt5OpenPositions.unshift(pos);
+
+            // Reward disciplined entry (SL set & safe lot <= 0.25)
+            const hasValidSl = sl > 0 && ((side === 'BUY' && sl < entry) || (side === 'SELL' && sl > entry));
+            if (hasValidSl && lot <= 0.25) {
+                mt5BonusXp += 15;
+                renderHabits();
+            }
+
+            checkSimTrade();
+            renderPositionsPanel();
+        }
+
+        // Reset MT5 practice trades, balance, bonus XP, and feedback box for a fresh start
+        function resetSimPractice() {
+            mt5OpenPositions = [];
+            mt5Balance = 10000.00;
+            mt5BonusXp = 0;
+
+            const box = document.getElementById('sim-feedback-box');
+            if (box) {
+                box.className = 'p-3.5 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-slate-300 leading-relaxed min-h-[112px] flex flex-col justify-center';
+                box.innerHTML = '<span class="text-amber-300 font-semibold mb-0.5">🧹 Тэст цэвэрлэгдлээ:</span><span>Нээлттэй захиалга болон баланс ($10,000.00) шинэчлэгдлээ. Дахин шинээр эхэлж болно!</span>';
+            }
+
+            renderPositionsPanel();
+            renderHabits();
+            updateSimChart();
+        }
+
+        function closeSimPosition(id, reason = 'Гараар хаасан') {
+            const idx = mt5OpenPositions.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            const pos = mt5OpenPositions[idx];
+            const pnl = calcPositionPnl(pos);
+            mt5Balance = +(mt5Balance + pnl).toFixed(2);
+            mt5OpenPositions.splice(idx, 1);
+
+            const box = document.getElementById('sim-feedback-box');
+            if (box) {
+                const sign = pnl >= 0 ? '+' : '';
+                box.className = pnl >= 0
+                    ? 'p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-xs text-emerald-100 leading-relaxed min-h-[112px]'
+                    : 'p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-100 leading-relaxed min-h-[112px]';
+                box.innerHTML = `<div class="font-bold">${pnl >= 0 ? '✅ Захиалга хаагдлаа' : '🛑 SL / Хаалт'}: ${sign}$${pnl.toFixed(2)}</div><div class="text-slate-300 mt-1">Шалтгаан: ${reason} • Balance: $${mt5Balance.toFixed(2)}</div>`;
+            }
+            renderPositionsPanel();
+        }
+
+        function evaluateOpenPositions() {
+            const toClose = [];
+            mt5OpenPositions.forEach(pos => {
+                if (pos.side === 'BUY') {
+                    if (pos.sl > 0 && mt5BidPrice <= pos.sl) toClose.push({ id: pos.id, reason: 'SL цохигдсон' });
+                    else if (pos.tp > 0 && mt5BidPrice >= pos.tp) toClose.push({ id: pos.id, reason: 'TP хүрсэн!' });
+                } else {
+                    if (pos.sl > 0 && mt5BidPrice >= pos.sl) toClose.push({ id: pos.id, reason: 'SL цохигдсон' });
+                    else if (pos.tp > 0 && mt5BidPrice <= pos.tp) toClose.push({ id: pos.id, reason: 'TP хүрсэн!' });
+                }
+            });
+            toClose.forEach(item => closeSimPosition(item.id, item.reason));
+            renderPositionsPanel();
+        }
+
+        function renderPositionsPanel() {
+            const listEl = document.getElementById('mt5-positions-list');
+            const countEl = document.getElementById('mt5-pos-count');
+            const floatingEl = document.getElementById('mt5-floating-pnl');
+            const eqEl = document.getElementById('mt5-equity');
+
+            let totalFloating = 0;
+            mt5OpenPositions.forEach(p => { totalFloating += calcPositionPnl(p); });
+
+            if (countEl) countEl.textContent = String(mt5OpenPositions.length);
+            if (floatingEl) {
+                const sign = totalFloating >= 0 ? '+' : '';
+                floatingEl.textContent = `${sign}$${totalFloating.toFixed(2)}`;
+                floatingEl.className = totalFloating > 0 ? 'font-mono text-emerald-400' : totalFloating < 0 ? 'font-mono text-rose-400' : 'font-mono text-slate-400';
+            }
+            if (eqEl) {
+                const eq = mt5Balance + totalFloating;
+                eqEl.textContent = `$${eq.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            }
+
+            if (!listEl) return;
+            if (mt5OpenPositions.length === 0) {
+                listEl.innerHTML = '<div class="text-slate-500">Одоогоор нээлттэй захиалга алга.</div>';
+                return;
+            }
+
+            listEl.innerHTML = mt5OpenPositions.map(p => {
+                const pnl = calcPositionPnl(p);
+                const sign = pnl >= 0 ? '+' : '';
+                const color = pnl >= 0 ? 'text-emerald-400' : 'text-rose-400';
+                return `
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                        <div>
+                            <span class="${p.side === 'BUY' ? 'text-sky-400' : 'text-rose-400'} font-bold">${p.side}</span>
+                            <span>${p.lot.toFixed(2)} @ ${p.entry.toFixed(2)}</span>
+                            <span class="${color} ml-1 font-bold">${sign}$${pnl.toFixed(2)}</span>
+                        </div>
+                        <button type="button" onclick="closeSimPosition(${p.id})" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-500/30 text-slate-200 border border-slate-700">Хаах</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function syncMt5Ui() {
+            const bidEl = document.getElementById('mt5-bid-price');
+            const askEl = document.getElementById('mt5-ask-price');
+            const refEl = document.getElementById('mt5-entry-ref');
+            if (bidEl) bidEl.textContent = mt5BidPrice.toFixed(2);
+            if (askEl) askEl.textContent = (mt5BidPrice + 0.20).toFixed(2);
+            if (refEl) refEl.textContent = mt5BidPrice.toFixed(2);
+
+            updatePriceAxisLabels();
+            renderMt5Candles();
+            updateSimChart();
+            evaluateOpenPositions();
+        }
+
+        function tickMt5Market() {
+            const last = mt5Candles[mt5Candles.length - 1];
+            const delta = (Math.random() - 0.48) * 0.45;
+            mt5BidPrice = +(mt5BidPrice + delta).toFixed(2);
+            last.c = mt5BidPrice;
+            last.h = Math.max(last.h, mt5BidPrice);
+            last.l = Math.min(last.l, mt5BidPrice);
+            syncMt5Ui();
+        }
+
+        // Handle timeframe quick-switcher buttons
+        function changeChartTimeframe(interval) {
+            currentTimeframe = interval;
+            ['15', '60', '240'].forEach(tf => {
+                const btn = document.getElementById(`tf-${tf}`);
+                if (!btn) return;
+                if (tf === interval) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all text-slate-400 hover:text-white';
+                }
+            });
+            loadTradingViewChart(interval);
+        }
+
+        // Current season state ('winter' or 'summer')
+        // Default to 'winter' since current month is January
+        let currentSeason = 'winter';
+
+        // Days mapping (0 = Sunday, 1 = Monday, ..., 6 = Saturday)
+        const dayNames = ['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'];
+        const fullDayNames = ['Ням гараг', 'Даваа гараг', 'Мягмар гараг', 'Лхагва гараг', 'Пүрэв гараг', 'Баасан гараг', 'Бямба гараг'];
+
+        // Winter schedule base (minutes from midnight UTC+8)
+        // Format: { start: 'HH:MM', end: 'HH:MM' }
+        const baseWinterSchedule = {
+            1: { // Monday
+                windows: [{ start: '16:30', end: '18:30' }, { start: '21:30', end: '23:00' }],
+                avoid: [],
+                note: 'Зах зээл нээгдэж буй тул хөдөлгөөн удаан. Эрсдэлээ багасгаж (0.5%) арилжаарай.'
+            },
+            2: { // Tuesday
+                windows: [{ start: '16:30', end: '19:00' }, { start: '22:00', end: '23:30' }],
+                avoid: [{ start: '21:15', end: '21:45' }, { start: '22:45', end: '23:15' }],
+                note: 'АНУ-ын мэдээ (CPI, JOLTS) байвал 21:15–21:45, 22:45–23:15 хооронд орохгүй.'
+            },
+            3: { // Wednesday
+                windows: [{ start: '16:30', end: '19:00' }, { start: '21:45', end: '22:45' }],
+                avoid: [],
+                note: 'АНУ-ын том мэдээ (FOMC) шөнө 03:00-д гардаг тул өмнө нь арилжаагаа хаа.'
+            },
+            4: { // Thursday
+                windows: [{ start: '16:30', end: '19:00' }, { start: '22:00', end: '23:30' }],
+                avoid: [{ start: '21:15', end: '21:55' }],
+                note: 'Unemployment Claims 21:30-д гардаг. Зах зээл тайвширсны дараа ороорой.'
+            },
+            5: { // Friday
+                windows: [{ start: '16:30', end: '18:30' }],
+                avoid: [{ start: '21:00', end: '23:59' }],
+                note: 'NFP болон долоо хоногийн хаалт. 21:00-аас хойш арилжихгүй (weekend gap эрсдэл).'
+            },
+            6: { windows: [], avoid: [], note: 'Зах зээл хаалттай. Амарч, долоо хоногийн үнэлгээгээ хий.' },
+            0: { windows: [], avoid: [], note: 'Зах зээл хаалттай. Ирэх долоо хоногийн төлөвлөгөөгөө гарга.' }
+        };
+
+        // Pre-trade checklist items
+        const checklistItems = [
+            { id: 'c1', text: 'Өнөөдрийн Forex Factory улаан хавтастай мэдээг шалгасан' },
+            { id: 'c2', text: 'Мэдээ гарахаас дор хаяж 15–30 минутын зайтай байна' },
+            { id: 'c3', text: 'Өдрийн 5% алдагдлын (Daily Loss) лимитээс хол байна' },
+            { id: 'c4', text: 'Арилжаа бүрийн эрсдэл 0.5% – 1% (тогтвортой лот)' },
+            { id: 'c5', text: 'Stop Loss болон Take Profit тодорхой тавигдсан' },
+            { id: 'c6', text: 'Баасан гаригийн хаалтын өмнө арилжаа үлдээхгүйгээ шалгасан' },
+            { id: 'c7', text: 'Сэтгэл санаа тайван, FOMO / revenge trade хийхгүй байна' }
+        ];
+
+        // Load checklist state from localStorage safely
+        function getChecklistState() {
+            try {
+                return JSON.parse(localStorage.getItem('ftmo_checklist_state') || '{}');
+            } catch (e) {
+                return {};
+            }
+        }
+
+        // Save checklist state to localStorage safely
+        function saveChecklistState(state) {
+            try {
+                localStorage.setItem('ftmo_checklist_state', JSON.stringify(state));
+            } catch (e) {
+                // ignore storage errors
+            }
+        }
+
+        // Render pre-trade checklist items and progress bar
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            if (!container) return;
+
+            const state = getChecklistState();
+            container.innerHTML = '';
+            let checkedCount = 0;
+
+            checklistItems.forEach(item => {
+                const isChecked = !!state[item.id];
+                if (isChecked) checkedCount++;
+
+                const label = document.createElement('label');
+                label.className = `flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
+                    isChecked
+                        ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-100'
+                        : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                }`;
+
+                label.innerHTML = `
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')"
+                        class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0 shrink-0 cursor-pointer">
+                    <span class="text-xs sm:text-sm leading-relaxed ${isChecked ? 'line-through text-emerald-300/80' : ''}">${item.text}</span>
+                `;
+                container.appendChild(label);
+            });
+
+            const total = checklistItems.length;
+            const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+            const progressText = document.getElementById('checklist-progress-text');
+            const progressBar = document.getElementById('checklist-progress-bar');
+            const readyBanner = document.getElementById('checklist-ready-banner');
+
+            if (progressText) progressText.textContent = `${checkedCount} / ${total}`;
+            if (progressBar) progressBar.style.width = `${pct}%`;
+            if (readyBanner) {
+                if (checkedCount === total && total > 0) {
+                    readyBanner.classList.remove('hidden');
+                } else {
+                    readyBanner.classList.add('hidden');
+                }
+            }
+        }
+
+        // Toggle single checklist item
+        function toggleChecklistItem(id) {
+            const state = getChecklistState();
+            state[id] = !state[id];
+            saveChecklistState(state);
+            renderChecklist();
+        }
+
+        // $10K Habits Quests & XP State
+        const habitQuests = [
+            { id: 'h1', title: '1. SL заавал тавих', desc: 'Захиалга нээхээс өмнө SL-ээ тооцоолж зурсан', xp: 25 },
+            { id: 'h2', title: '2. 0.5% эрсдэлийн дүрэм', desc: '$10K дансанд 1 арилжааны эрсдэл $50-аас хэтрээгүй', xp: 25 },
+            { id: 'h3', title: '3. Overtrade хийгээгүй', desc: 'Өдөрт дээд тал нь 2–3 цэвэрхэн арилжаа хийсэн', xp: 20 },
+            { id: 'h4', title: '4. Мэдээний цонхноос холуур', desc: 'Улаан мэдээний үеэр шинэ захиалга нээгээгүй', xp: 30 }
+        ];
+
+        function getHabitsState() {
+            try {
+                return JSON.parse(localStorage.getItem('ftmo_habits_state') || '{}');
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveHabitsState(state) {
+            try {
+                localStorage.setItem('ftmo_habits_state', JSON.stringify(state));
+            } catch (e) {
+                // ignore storage errors
+            }
+        }
+
+        function toggleHabitQuest(id) {
+            const state = getHabitsState();
+            state[id] = !state[id];
+            saveHabitsState(state);
+            renderHabits();
+        }
+
+        function renderHabits() {
+            const container = document.getElementById('habit-quests-container');
+            if (!container) return;
+
+            const state = getHabitsState();
+            container.innerHTML = '';
+            let totalXp = 0;
+
+            habitQuests.forEach(q => {
+                const done = !!state[q.id];
+                if (done) totalXp += q.xp;
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.onclick = () => toggleHabitQuest(q.id);
+                card.className = `text-left p-4 rounded-xl border transition-all flex items-start justify-between gap-3 ${
+                    done
+                        ? 'bg-emerald-500/15 border-emerald-400/50 text-white'
+                        : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-700'
+                }`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="text-sm font-bold ${done ? 'text-emerald-300' : 'text-white'}">${q.title}</div>
+                        <div class="text-xs text-slate-400 mt-0.5">${q.desc}</div>
+                    </div>
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 ${
+                        done ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-amber-300'
+                    }">${done ? '✓ +' + q.xp : '+' + q.xp + ' XP'}</span>
+                `;
+                container.appendChild(card);
+            });
+
+            const xpEl = document.getElementById('habit-xp-text');
+            const rankEl = document.getElementById('habit-rank-badge');
+            const finalXp = totalXp + mt5BonusXp;
+            if (xpEl) xpEl.textContent = `${finalXp} XP`;
+            if (rankEl) {
+                if (finalXp >= 100) rankEl.textContent = 'Түвшин 4 • Funded Master';
+                else if (finalXp >= 70) rankEl.textContent = 'Түвшин 3 • Disciplined';
+                else if (finalXp >= 45) rankEl.textContent = 'Түвшин 2 • Apprentice';
+                else rankEl.textContent = 'Түвшин 1 • Rookie';
+            }
+        }
+
+        // Reset all checklist items
+        function resetChecklist() {
+            saveChecklistState({});
+            renderChecklist();
+        }
+
+        // Helper: Shift time string 'HH:MM' by hours (-1 for summer)
+        function shiftTimeStr(timeStr, hoursDelta) {
+            const [h, m] = timeStr.split(':').map(Number);
+            let newH = (h + hoursDelta + 24) % 24;
+            return `${String(newH).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        }
+
+        // Helper: Convert 'HH:MM' to total minutes from midnight
+        function timeToMinutes(timeStr) {
+            const [h, m] = timeStr.split(':').map(Number);
+            return h * 60 + m;
+        }
+
+        // Get active schedule adjusted for currentSeason
+        function getActiveSchedule() {
+            const shift = currentSeason === 'summer' ? -1 : 0;
+            const adjusted = {};
+            for (let d = 0; d <= 6; d++) {
+                const orig = baseWinterSchedule[d];
+                adjusted[d] = {
+                    windows: orig.windows.map(w => ({
+                        start: shiftTimeStr(w.start, shift),
+                        end: shiftTimeStr(w.end, shift)
+                    })),
+                    avoid: orig.avoid.map(a => ({
+                        start: shiftTimeStr(a.start, shift),
+                        end: shiftTimeStr(a.end, shift)
+                    })),
+                    note: orig.note
+                };
+            }
+            return adjusted;
+        }
+
+        // Get current time in Ulaanbaatar (UTC+8) strictly regardless of user system timezone
+        function getUlaanbaatarTime() {
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            return new Date(utc + (3600000 * 8));
+        }
+
+        // Render weekly schedule table
+        function renderScheduleTable(activeDayIndex) {
+            const schedule = getActiveSchedule();
+            const tbody = document.getElementById('schedule-tbody');
+            tbody.innerHTML = '';
+
+            // Order: Mon (1) to Fri (5)
+            const order = [1, 2, 3, 4, 5];
+            order.forEach(d => {
+                const info = schedule[d];
+                const isToday = d === activeDayIndex;
+                const tr = document.createElement('tr');
+                tr.className = isToday
+                    ? 'bg-emerald-500/10 border-l-2 border-l-emerald-400 transition-colors'
+                    : 'hover:bg-slate-800/40 transition-colors';
+
+                const windowsHtml = info.windows.map(w =>
+                    `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 font-mono text-xs font-semibold border border-emerald-500/20 mr-1.5 mb-1">
+                        ${w.start} – ${w.end}
+                    </span>`
+                ).join('');
+
+                const noteHtml = info.avoid.length > 0
+                    ? `<div class="space-y-1">
+                        <div class="flex flex-wrap gap-1">
+                            ${info.avoid.map(a => `<span class="inline-block px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-[11px] font-medium border border-amber-500/20">Зайлсхий: ${a.start}–${a.end}</span>`).join('')}
+                        </div>
+                        <p class="text-xs text-slate-400">${info.note}</p>
+                       </div>`
+                    : `<p class="text-xs text-slate-400">${info.note}</p>`;
+
+                tr.innerHTML = `
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                        <div class="flex items-center gap-2">
+                            <span class="font-semibold ${isToday ? 'text-emerald-300' : 'text-slate-200'}">${dayNames[d]}</span>
+                            ${isToday ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950">Өнөөдөр</span>' : ''}
+                        </div>
+                    </td>
+                    <td class="px-5 py-3.5">${windowsHtml}</td>
+                    <td class="px-5 py-3.5">${noteHtml}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Format seconds into HH:MM:SS
+        function formatCountdown(totalSeconds) {
+            if (totalSeconds < 0) totalSeconds = 0;
+            const h = Math.floor(totalSeconds / 3600);
+            const m = Math.floor((totalSeconds % 3600) / 60);
+            const s = Math.floor(totalSeconds % 60);
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        // Update live clock, status, and countdown every second
+        function updateDashboard() {
+            const ubTime = getUlaanbaatarTime();
+            const day = ubTime.getDay();
+            const h = ubTime.getHours();
+            const m = ubTime.getMinutes();
+            const s = ubTime.getSeconds();
+            const currentSecOfDay = h * 3600 + m * 60 + s;
+            const currentMinOfDay = h * 60 + m;
+
+            // Update clock text
+            document.getElementById('live-clock').textContent =
+                `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            
+            const dateOptions = `${ubTime.getFullYear()} оны ${ubTime.getMonth() + 1}-р сарын ${ubTime.getDate()}, ${fullDayNames[day]}`;
+            document.getElementById('live-date').textContent = dateOptions;
+
+            const schedule = getActiveSchedule();
+            const todayInfo = schedule[day];
+
+            // Elements
+            const statusCard = document.getElementById('status-card');
+            const statusGlow = document.getElementById('status-glow-bg');
+            const statusBadge = document.getElementById('status-badge');
+            const statusDot = document.getElementById('status-dot');
+            const statusText = document.getElementById('status-text');
+            const statusDesc = document.getElementById('status-desc');
+            const countdownLabel = document.getElementById('countdown-label');
+            const countdownTimer = document.getElementById('countdown-timer');
+            const countdownSub = document.getElementById('countdown-sub');
+
+            // Determine current status
+            let inTradingWindow = null;
+            let inAvoidWindow = null;
+
+            for (const w of todayInfo.windows) {
+                const startM = timeToMinutes(w.start);
+                const endM = timeToMinutes(w.end);
+                if (currentMinOfDay >= startM && currentMinOfDay < endM) {
+                    inTradingWindow = w;
+                    break;
+                }
+            }
+
+            for (const a of todayInfo.avoid) {
+                const startM = timeToMinutes(a.start);
+                const endM = timeToMinutes(a.end);
+                if (currentMinOfDay >= startM && currentMinOfDay < endM) {
+                    inAvoidWindow = a;
+                    break;
+                }
+            }
+
+            // Reset classes
+            statusCard.classList.remove('glow-emerald', 'glow-amber', 'glow-rose');
+
+            if (day === 0 || day === 6) {
+                // Weekend
+                statusCard.classList.add('glow-rose');
+                statusGlow.className = 'pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl opacity-15 bg-rose-500 transition-colors duration-500';
+                statusBadge.className = 'inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-sm font-semibold border bg-rose-500/10 border-rose-500/30 text-rose-300';
+                statusDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+                statusText.textContent = 'Амрах / Зах зээл хаалттай';
+                statusDesc.textContent = 'Амралтын өдөр тул зах зээл хаалттай байна. Ирэх долоо хоногийн бэлтгэлээ хангаарай.';
+            } else if (inAvoidWindow) {
+                // News Risk Window
+                statusCard.classList.add('glow-amber');
+                statusGlow.className = 'pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl opacity-20 bg-amber-500 transition-colors duration-500';
+                statusBadge.className = 'inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-sm font-semibold border bg-amber-500/10 border-amber-500/30 text-amber-300';
+                statusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+                statusText.textContent = 'Мэдээний эрсдэлтэй үе';
+                statusDesc.textContent = 'Одоо өндөр хэлбэлзэл, мэдээ эсвэл долоо хоногийн хаалтын эрсдэлтэй тул шинэ арилжаа нээхгүй байхыг зөвлөж байна.';
+            } else if (inTradingWindow) {
+                // Safe Trading Window
+                statusCard.classList.add('glow-emerald');
+                statusGlow.className = 'pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl opacity-20 bg-emerald-500 transition-colors duration-500';
+                statusBadge.className = 'inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-sm font-semibold border bg-emerald-500/10 border-emerald-500/30 text-emerald-300';
+                statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+                statusText.textContent = 'Одоо: Арилжих боломжтой';
+                statusDesc.textContent = `Таны төлөвлөсөн аюулгүй цонх (${inTradingWindow.start} – ${inTradingWindow.end}) идэвхтэй байна. Чеклистээ шалгаад ороорой.`;
+                
+                // Countdown to end of current window
+                const endSec = timeToMinutes(inTradingWindow.end) * 60;
+                countdownLabel.textContent = 'Цонх хаагдах хүртэл';
+                countdownTimer.textContent = formatCountdown(endSec - currentSecOfDay);
+                countdownSub.textContent = `${inTradingWindow.end} хүртэл арилжина`;
+            } else {
+                // Waiting for next trading window
+                statusCard.classList.add('glow-amber');
+                statusGlow.className = 'pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl opacity-15 bg-sky-500 transition-colors duration-500';
+                statusBadge.className = 'inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-sm font-semibold border bg-slate-800 border-slate-700 text-slate-300';
+                statusDot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400';
+                statusText.textContent = 'Хүлээлгийн горим';
+                statusDesc.textContent = 'Одоо төлөвлөсөн арилжааны цонх биш байна. Дараагийн аюулгүй цонхыг тэвчээртэй хүлээгээрэй.';
+
+                // Find next window today
+                let nextWin = null;
+                for (const w of todayInfo.windows) {
+                    if (timeToMinutes(w.start) > currentMinOfDay) {
+                        nextWin = w;
+                        break;
+                    }
+                }
+                if (nextWin) {
+                    const startSec = timeToMinutes(nextWin.start) * 60;
+                    countdownLabel.textContent = 'Дараагийн цонх хүртэл';
+                    countdownTimer.textContent = formatCountdown(startSec - currentSecOfDay);
+                    countdownSub.textContent = `Өнөөдөр ${nextWin.start} – ${nextWin.end}`;
+                } else {
+                    countdownLabel.textContent = 'Өнөөдрийн цонх дууссан';
+                    countdownTimer.textContent = '--:--:--';
+                    countdownSub.textContent = 'Маргаашийн хуваариа шалгаарай';
+                }
+            }
+
+            if (day === 0 || day === 6 || inAvoidWindow) {
+                countdownLabel.textContent = inAvoidWindow ? 'Мэдээний эрсдэл дуустал' : 'Дараагийн арилжаа';
+                if (inAvoidWindow) {
+                    const endSec = timeToMinutes(inAvoidWindow.end) * 60;
+                    countdownTimer.textContent = formatCountdown(endSec - currentSecOfDay);
+                    countdownSub.textContent = `${inAvoidWindow.end} хүртэл түр хүлээнэ үү`;
+                } else {
+                    const daysUntilMonday = day === 6 ? 2 : 1;
+                    const mondayFirstWindow = schedule[1]?.windows?.[0]?.start || '16:30';
+                    const targetMin = timeToMinutes(mondayFirstWindow);
+                    const totalSecondsLeft = ((daysUntilMonday * 24 * 60) + targetMin) * 60 - currentSecOfDay;
+                    const hoursLeft = Math.max(0, Math.floor(totalSecondsLeft / 3600));
+                    countdownTimer.textContent = formatCountdown(totalSecondsLeft);
+                    countdownSub.textContent = `${hoursLeft} гаруй цагийн дараа арилжаанд орно (Даваа ${mondayFirstWindow})`;
+                }
+            }
+        }
+
+        // Toggle Winter / Summer Season
+        function setSeason(season) {
+            currentSeason = season;
+            const btnWinter = document.getElementById('btn-winter');
+            const btnSummer = document.getElementById('btn-summer');
+            const subtitle = document.getElementById('schedule-subtitle');
+
+            if (season === 'winter') {
+                if (btnWinter) btnWinter.className = 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 bg-slate-800 text-white shadow-sm';
+                if (btnSummer) btnSummer.className = 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-400 hover:text-slate-200';
+                if (subtitle) subtitle.textContent = 'Өвлийн цагаар (UTC+8) тооцоолсон аюулгүй цонхнууд';
+            } else {
+                if (btnSummer) btnSummer.className = 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 bg-slate-800 text-white shadow-sm';
+                if (btnWinter) btnWinter.className = 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 text-slate-400 hover:text-slate-200';
+                if (subtitle) subtitle.textContent = 'Зуны цагаар (UTC+8, -1 цаг) тооцоолсон аюулгүй цонхнууд';
+            }
+            renderScheduleTable(getUlaanbaatarTime().getDay());
+            updateDashboard();
+        }
+
+        // Switch Explicit / Hidden Rule Tabs
+        function switchRuleTab(tab) {
+            const explicitContent = document.getElementById('content-explicit');
+            const hiddenContent = document.getElementById('content-hidden');
+            const tabExplicit = document.getElementById('tab-explicit');
+            const tabHidden = document.getElementById('tab-hidden');
+
+            if (tab === 'explicit') {
+                explicitContent?.classList.remove('hidden');
+                hiddenContent?.classList.add('hidden');
+                if (tabExplicit) tabExplicit.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-slate-800 text-white shadow-sm';
+                if (tabHidden) tabHidden.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-slate-200';
+            } else {
+                explicitContent?.classList.add('hidden');
+                hiddenContent?.classList.remove('hidden');
+                if (tabHidden) tabHidden.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-slate-800 text-white shadow-sm';
+                if (tabExplicit) tabExplicit.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-slate-200';
+            }
+        }
+
+        // Switch Main Navigation Tabs (Chart / Schedule / Checklist / Warnings / Habits)
+        function switchMainTab(tabName) {
+            const tabs = ['chart', 'schedule', 'checklist', 'warnings', 'habits'];
+            tabs.forEach(t => {
+                const panel = document.getElementById(`panel-${t}`);
+                const btn = document.getElementById(`main-tab-${t}`);
+                if (!panel || !btn) return;
+                if (t === tabName) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'flex-1 min-w-[110px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-emerald-500 text-slate-950 shadow-sm whitespace-nowrap';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'flex-1 min-w-[110px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800/60 whitespace-nowrap';
+                }
+            });
+            // Reload TradingView chart when switching back to chart tab to ensure proper sizing
+            if (tabName === 'chart') {
+                loadTradingViewChart(currentTimeframe);
+            } else if (tabName === 'habits') {
+                loadHabitsTradingViewChart();
+            }
+        }
+        // Real TradingView Chart inside $10K Habits MT5 Simulator
+        function loadHabitsTradingViewChart() {
+            const container = document.getElementById('tradingview_mt5_habits');
+            if (!container || typeof TradingView === 'undefined') return;
+            container.innerHTML = '';
+
+            try {
+                new TradingView.widget({
+                    autosize: true,
+                    symbol: 'OANDA:XAUUSD',
+                    interval: '15',
+                    timezone: 'Asia/Ulaanbaatar',
+                    theme: 'dark',
+                    style: '1',
+                    locale: 'en',
+                    toolbar_bg: '#0f172a',
+                    enable_publishing: false,
+                    allow_symbol_change: false,
+                    hide_side_toolbar: false,
+                    container_id: 'tradingview_mt5_habits',
+                    backgroundColor: '#020617',
+                    gridColor: '#1e293b',
+                    save_image: false
+                });
+            } catch (e) {
+                // ignore widget init errors
+            }
+        }
+
+        function setSimSide(side) {
+            simSide = side;
+            const btnBuy = document.getElementById('btn-side-buy');
+            const btnSell = document.getElementById('btn-side-sell');
+            const slInput = document.getElementById('sim-sl');
+            const tpInput = document.getElementById('sim-tp');
+
+            if (side === 'BUY') {
+                if (btnBuy) btnBuy.className = 'px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-sky-500 text-slate-950 shadow-sm transition-all';
+                if (btnSell) btnSell.className = 'px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 text-rose-300 border border-rose-500/30 hover:bg-rose-500/20 transition-all';
+                if (slInput && parseFloat(slInput.value) > mt5BidPrice) slInput.value = (mt5BidPrice - 5).toFixed(1);
+                if (tpInput && parseFloat(tpInput.value) < mt5BidPrice) tpInput.value = (mt5BidPrice + 10).toFixed(1);
+            } else {
+                if (btnSell) btnSell.className = 'px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-rose-500 text-white shadow-sm transition-all';
+                if (btnBuy) btnBuy.className = 'px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 text-sky-300 border border-sky-500/30 hover:bg-sky-500/20 transition-all';
+                if (slInput && (parseFloat(slInput.value) === 0 || parseFloat(slInput.value) < mt5BidPrice)) slInput.value = (mt5BidPrice + 5).toFixed(1);
+                if (tpInput && parseFloat(tpInput.value) > mt5BidPrice) tpInput.value = (mt5BidPrice - 10).toFixed(1);
+            }
+            updateSimChart();
+        }
+
+        function applySmartPreset() {
+            const lotInput = document.getElementById('sim-lot');
+            const slInput = document.getElementById('sim-sl');
+            const tpInput = document.getElementById('sim-tp');
+            if (lotInput) lotInput.value = '0.10';
+            if (simSide === 'BUY') {
+                if (slInput) slInput.value = (mt5BidPrice - 5).toFixed(1);
+                if (tpInput) tpInput.value = (mt5BidPrice + 10).toFixed(1);
+            } else {
+                if (slInput) slInput.value = (mt5BidPrice + 5).toFixed(1);
+                if (tpInput) tpInput.value = (mt5BidPrice - 10).toFixed(1);
+            }
+            updateSimChart();
+            checkSimTrade();
+        }
+
+        function renderMt5Candles() {
+            const group = document.getElementById('mt5-candles-group');
+            if (!group) return;
+            group.innerHTML = '';
+
+            const startX = 35;
+            const stepX = 42;
+
+            mt5Candles.forEach((c, idx) => {
+                const x = startX + idx * stepX;
+                const yOpen = priceToY(c.o);
+                const yClose = priceToY(c.c);
+                const yHigh = priceToY(c.h);
+                const yLow = priceToY(c.l);
+                const isBull = c.c >= c.o;
+                const color = isBull ? '#10b981' : '#f43f5e';
+
+                const wick = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                wick.setAttribute('x1', x);
+                wick.setAttribute('x2', x);
+                wick.setAttribute('y1', yHigh);
+                wick.setAttribute('y2', yLow);
+                wick.setAttribute('stroke', color);
+                wick.setAttribute('stroke-width', '1.4');
+                group.appendChild(wick);
+
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                const top = Math.min(yOpen, yClose);
+                const height = Math.max(3, Math.abs(yClose - yOpen));
+                rect.setAttribute('x', x - 9);
+                rect.setAttribute('y', top);
+                rect.setAttribute('width', '18');
+                rect.setAttribute('height', height);
+                rect.setAttribute('rx', '1.5');
+                rect.setAttribute('fill', isBull ? '#10b981' : '#f43f5e');
+                group.appendChild(rect);
+            });
+        }
+
+        function updateSimChart() {
+            const slVal = parseFloat(document.getElementById('sim-sl')?.value) || 0;
+            const tpVal = parseFloat(document.getElementById('sim-tp')?.value) || 0;
+            const entryY = priceToY(mt5BidPrice);
+
+            const bidLine = document.getElementById('mt5-bid-line');
+            const bidTag = document.getElementById('mt5-bid-tag');
+            const bidLabel = document.getElementById('mt5-bid-label');
+            if (bidLine && bidTag && bidLabel) {
+                bidLine.setAttribute('y1', entryY);
+                bidLine.setAttribute('y2', entryY);
+                bidTag.setAttribute('y', entryY - 8);
+                bidLabel.setAttribute('y', entryY + 3);
+                bidLabel.textContent = mt5BidPrice.toFixed(1);
+            }
+
+            const slLine = document.getElementById('sim-sl-line');
+            const slTag = document.getElementById('sim-sl-tag');
+            const slLabel = document.getElementById('sim-sl-label');
+            const slZone = document.getElementById('sim-sl-zone');
+            const tpLine = document.getElementById('sim-tp-line');
+            const tpTag = document.getElementById('sim-tp-tag');
+            const tpLabel = document.getElementById('sim-tp-label');
+            const tpZone = document.getElementById('sim-tp-zone');
+
+            if (slLine && slTag && slLabel && slZone) {
+                if (slVal <= 0) {
+                    slLine.style.opacity = '0.2';
+                    slZone.setAttribute('height', '0');
+                    slLabel.textContent = 'SL OFF';
+                    slTag.setAttribute('y', '180');
+                    slLabel.setAttribute('y', '190.5');
+                } else {
+                    slLine.style.opacity = '1';
+                    const y = priceToY(slVal);
+                    slLine.setAttribute('y1', y);
+                    slLine.setAttribute('y2', y);
+                    slTag.setAttribute('y', y - 7.5);
+                    slLabel.setAttribute('y', y + 3);
+                    slLabel.textContent = `SL ${slVal.toFixed(1)}`;
+                    slZone.setAttribute('y', Math.min(entryY, y));
+                    slZone.setAttribute('height', Math.abs(y - entryY));
+                }
+            }
+
+            if (tpLine && tpTag && tpLabel && tpZone) {
+                if (tpVal <= 0) {
+                    tpLine.style.opacity = '0.2';
+                    tpZone.setAttribute('height', '0');
+                    tpLabel.textContent = 'TP OFF';
+                } else {
+                    tpLine.style.opacity = '1';
+                    const y = priceToY(tpVal);
+                    tpLine.setAttribute('y1', y);
+                    tpLine.setAttribute('y2', y);
+                    tpTag.setAttribute('y', y - 7.5);
+                    tpLabel.setAttribute('y', y + 3);
+                    tpLabel.textContent = `TP ${tpVal.toFixed(1)}`;
+                    tpZone.setAttribute('y', Math.min(entryY, y));
+                    tpZone.setAttribute('height', Math.abs(entryY - y));
+                }
+            }
+        }
+
+        function checkSimTrade() {
+            const entry = mt5BidPrice;
+            const lot = parseFloat(document.getElementById('sim-lot')?.value) || 0;
+            const sl = parseFloat(document.getElementById('sim-sl')?.value) || 0;
+            const tp = parseFloat(document.getElementById('sim-tp')?.value) || 0;
+            const box = document.getElementById('sim-feedback-box');
+            if (!box) return;
+
+            const errors = [];
+            const advice = [];
+            const isBuy = simSide === 'BUY';
+
+            // 1. SL check
+            if (sl <= 0) {
+                errors.push('Stop Loss (SL) огт тавиагүй байна!');
+                advice.push(isBuy
+                    ? `BUY оролт тул доор нь <strong>${(entry - 5).toFixed(1)}</strong> дээр тавь.`
+                    : `SELL оролт тул дээр нь <strong>${(entry + 5).toFixed(1)}</strong> дээр тавь.`);
+            } else if (isBuy && sl >= entry) {
+                errors.push(`BUY захиалгын SL (${sl.toFixed(1)}) үнээс (${entry.toFixed(1)}) дээр байна!`);
+                advice.push(`SL-ээ <strong>${(entry - 5).toFixed(1)}</strong> болгож доошлуул.`);
+            } else if (!isBuy && sl <= entry) {
+                errors.push(`SELL захиалгын SL (${sl.toFixed(1)}) үнээс (${entry.toFixed(1)}) доор байна!`);
+                advice.push(`SL-ээ <strong>${(entry + 5).toFixed(1)}</strong> болгож дээшлүүл.`);
+            }
+
+            // 2. Lot check
+            if (lot > 0.25) {
+                errors.push(`Lot (${lot.toFixed(2)}) $10,000 дансанд хэтэрхий том байна!`);
+                advice.push('Gamble эрсдэл! 50 пип SL дээр <strong>0.10 lot</strong> ($50 = 0.5%) байх нь аюулгүй.');
+            }
+
+            const validSl = sl > 0 && ((isBuy && sl < entry) || (!isBuy && sl > entry));
+            if (validSl) {
+                const distUSD = Math.abs(entry - sl);
+                const pips = distUSD * 10;
+                const riskUSD = pips * lot * 10;
+
+                if (riskUSD > 100) {
+                    errors.push(`Энэ тохиргоогоор <strong>$${riskUSD.toFixed(0)}</strong> (${(riskUSD / 100).toFixed(1)}%) алдах эрсдэлтэй!`);
+                    const safeLot = Math.max(0.01, (50 / Math.max(pips * 10, 1))).toFixed(2);
+                    advice.push(`Lot-оо <strong>${safeLot}</strong> болгож бууруул эсвэл SL-ээ ойртуул.`);
+                }
+
+                const validTp = (isBuy && tp > entry) || (!isBuy && tp < entry);
+                if (!validTp) {
+                    errors.push('Take Profit (TP) чиглэл буруу эсвэл тавиагүй байна.');
+                    advice.push(isBuy ? `TP-ээ <strong>${(entry + distUSD * 2).toFixed(1)}</strong> дээр тавь.` : `TP-ээ <strong>${(entry - distUSD * 2).toFixed(1)}</strong> дээр тавь.`);
+                } else {
+                    const rewardUSD = Math.abs(tp - entry) * 10 * lot * 10;
+                    const rr = rewardUSD / Math.max(riskUSD, 0.01);
+                    if (rr < 1.5) {
+                        errors.push(`R:R харьцаа <strong>1:${rr.toFixed(1)}</strong> байна.`);
+                        advice.push(`Ядаж 1:2 болгохын тулд TP-ээ <strong>${(isBuy ? entry + distUSD * 2 : entry - distUSD * 2).toFixed(1)}</strong> болго.`);
+                    }
+                }
+            }
+
+            if (errors.length > 0) {
+                box.className = 'p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-100 leading-relaxed min-h-[112px] space-y-1.5';
+                box.innerHTML = `<div class="font-bold text-rose-300">⛔ MT5 Анхааруулга (${simSide}):</div>` +
+                    errors.map((e, i) => `<div>• ${e}<br><span class="text-slate-300">👉 ${advice[i] || ''}</span></div>`).join('');
+            } else {
+                const distUSD = Math.abs(entry - sl);
+                const riskUSD = distUSD * 10 * lot * 10;
+                const rewardUSD = Math.abs(tp - entry) * 10 * lot * 10;
+                const rr = rewardUSD / riskUSD;
+                box.className = 'p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-xs text-emerald-100 leading-relaxed min-h-[112px] space-y-1';
+                box.innerHTML = `
+                    <div class="font-bold text-emerald-300 text-sm">🎉 MT5 ${simSide} Захиалга Зөв!</div>
+                    <div>Эрсдэл: <strong>$${riskUSD.toFixed(2)}</strong> • Ашиг: <strong>+$${rewardUSD.toFixed(2)}</strong> • R:R <strong>1:${rr.toFixed(1)}</strong></div>
+                    <div class="text-emerald-200/80">✅ Сахилга баттай тооцоолол.</div>
+                `;
+            }
+        }
+
+        // Anti-Gambling & Lot Size Risk Calculator
+        function calculateRisk() {
+            const balance = parseFloat(document.getElementById('calc-balance')?.value) || 10000;
+            const riskPct = parseFloat(document.getElementById('calc-risk-pct')?.value) || 0.5;
+            const slPips = parseFloat(document.getElementById('calc-sl')?.value) || 50;
+            const trades = parseInt(document.getElementById('calc-trades')?.value) || 1;
+
+            const riskUSD = balance * (riskPct / 100);
+            // XAUUSD standard approximation: 1 pip = $0.10 move, 1.00 lot = $10/pip
+            const totalLot = riskUSD / (slPips * 10);
+            const perTradeLot = totalLot / Math.max(trades, 1);
+
+            const lotResultEl = document.getElementById('calc-lot-result');
+            const riskUsdEl = document.getElementById('calc-risk-usd');
+            const perTradeEl = document.getElementById('calc-per-trade-lot');
+            const warnBox = document.getElementById('gamble-warning-box');
+            const warnText = document.getElementById('gamble-warning-text');
+
+            if (lotResultEl) lotResultEl.textContent = `${totalLot.toFixed(2)} lot`;
+            if (riskUsdEl) riskUsdEl.textContent = `$${riskUSD.toFixed(2)}`;
+            if (perTradeEl) perTradeEl.textContent = `${perTradeLot.toFixed(2)} lot`;
+
+            // Anti-gambling / overtrading checks
+            if (!warnBox || !warnText) return;
+            if (trades > 3) {
+                warnBox.classList.remove('hidden');
+                warnText.textContent = `АНХААРУУЛГА (GAMBLE TRADE): Нэг дор ${trades} захиалга нээх нь хэт олон арилжаа (Overtrading/Layering) болно! Зөвхөн 1–3 цэвэрхэн захиалгаар ор.`;
+            } else if (riskPct >= 2.0) {
+                warnBox.classList.remove('hidden');
+                warnText.textContent = `АНХААРУУЛГА: ${riskPct}% эрсдэл нь өндөр байна. Хоёр удаа дараалж алдахад л өдрийн хязгаарт ойртоно. 0.5%–1.0% барихыг зөвлөе.`;
+            } else if (perTradeLot < 0.01) {
+                warnBox.classList.remove('hidden');
+                warnText.textContent = `Захиалга бүрд ногдох lot (0.01-ээс бага) хэт жижиг байна. Олон хуваахын оронд 1 захиалгаар ор.`;
+            } else {
+                warnBox.classList.add('hidden');
+            }
+        }
+
+        // Initialize on load
+        window.onload = function () {
+            loadTradingViewChart(currentTimeframe);
+            loadHabitsTradingViewChart();
+            renderChecklist();
+            renderHabits();
+            renderMt5Candles();
+            updateSimChart();
+            renderPositionsPanel();
+            renderScheduleTable(getUlaanbaatarTime().getDay());
+            updateDashboard();
+            calculateRisk();
+            fetchRealGoldPrice();
+            setInterval(updateDashboard, 1000);
+            setInterval(tickMt5Market, 1800);
+            setInterval(fetchRealGoldPrice, 8000);
+        };
+    </script>
+</body>
+</html>
